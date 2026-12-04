@@ -18,6 +18,46 @@ AI 駆動エンジニアリングで使うスキルを、再利用可能な形�
 
 「今回のタスクを振り返って」では、知見と改善候補を報告します。スキルへの反映を希望する場合は、対象の知見を示して「この知見をスキルに反映して」と依頼してください。
 
+## スキルの公開・登録手順
+
+### 目的
+
+GitHubで管理するスキルをCodexのユーザースコープに登録し、複数のプロジェクトで再利用できるようにする。
+
+### 手順と判断基準
+
+1. **公開対象のファイルを確認する。**
+   - 機密情報や個人情報が含まれていないことを確認する。
+   - `SKILL.md` から参照する関連ファイルも含める。
+2. **GitHubへ公開する。**
+   - コミットと Push は、行う操作をユーザーが明示的に依頼した場合に実施する。
+   - `git status --short --branch` で対象ブランチと変更範囲を確認し、公開対象だけをステージする。`git diff --cached --check` と `git diff --cached` でステージした変更を確認する。
+   - 公開したコミットを特定できるようにする。GitHub の対象ブランチで確認したコミット ID を控える。
+3. **登録済みのスキルを確認する。**
+   - Codexのユーザースコープに同名のスキルが存在するか確認する。
+   - 存在する場合は、今回公開したコミットの対象スキルと差分を比較する。
+   - 意図しない変更が失われないよう、差分を確認してから更新を判断する。
+4. **Codexのユーザースコープに配置する。**
+   - 今回公開したコミットの対象スキルを登録する。
+   - `SKILL.md` だけでなく、参照ファイルを含むディレクトリ単位で配置する。このリポジトリの `LICENSE` を添え、登録したファイルがコピー元と一致することを確認する。
+   - 配置先は `$HOME/.agents/skills/`。Windows では `%USERPROFILE%\.agents\skills\` に置く。[Codex のユーザー共通スキル配置先](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+5. **別のプロジェクトで検出を確認する。**
+   - ユーザースコープのスキルとして検出できることを確認する。
+   - 別の Git リポジトリで新しい Codex チャットを開き、`$technical-article-writing` のように対象スキルを選べることを確認する。Codex App Server の `skills/list` で確認する場合は、別リポジトリの作業ディレクトリを渡し、`scope: user`、`enabled: true`、ユーザー共通フォルダ内の `SKILL.md` のパスを確認する。[Codex App Server のスキル確認手順](https://learn.chatgpt.com/docs/app-server#skills)
+
+### 登録の完了条件
+
+- GitHubに公開対象のファイルが反映されている。
+- 登録したスキルのコミットを特定できる。
+- 参照ファイルを含めてスキルが登録されている。
+- 別のプロジェクトからユーザースコープのスキルとして検出できる。
+
+スキルの検出確認と、実際のタスクで期待どおりに動作することの確認は区別する。後者は実際の利用を通じて確認する。
+
+### 今後の改善
+
+スキルの追加・更新が増え、公開、登録、差分確認、動作確認を繰り返すようになった場合は、一連の手順のスキル化を検討する。
+
 ## English overview
 
 This repository maintains and shares reusable skills for AI-driven engineering. Its first skill, `technical-article-writing`, helps turn engineering work into evidence-backed technical articles. It covers topic discovery, verification and disclosure checks, drafting, review triage, human publication decisions, and reusable lessons. Qiita is the primary publishing destination, and the workflow also works for other technical publications.
