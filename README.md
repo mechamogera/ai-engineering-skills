@@ -9,6 +9,7 @@ AI 駆動エンジニアリングで使うスキルを、再利用可能な形�
 | [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | 技術業務から記事候補を見つけ、根拠の確認、草案作成、レビュー対応、人間による公開判断、知見の再利用までを支援する。Qiita を主な掲載先とし、他の技術メディアやブログにも使える。 |
 | [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | Confluence Cloud の既存ページを、差分提示、人間の承認、競合確認、部分更新、反映後の照合を通じて更新する。下書きや既存のマクロ、添付、コメント、レイアウトを保護する手順を含む。 |
 | [technology-selection](.agents/skills/technology-selection/SKILL.md) | ライブラリやクラウドサービスなどの選定で、必須条件、検証結果、利用料と総費用を比較し、判断理由と再評価の条件を記録する。 |
+| [operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) | 人の操作が必要な実機試験で、端末ごとの役割、操作の合図、離席条件、中断・再開の手順を整理し、試行ごとに結果を記録する。 |
 
 ## 使い方
 
@@ -21,6 +22,8 @@ AI 駆動エンジニアリングで使うスキルを、再利用可能な形�
 > confluence-safe-update を使って、架空プロジェクト「紙の天文台」の既存ページ「試験設備の引き継ぎ」に停止手順を追記する差分案を示してください。既存の表・添付・コメントを維持し、承認を受けてから反映してください。
 
 > technology-selection を使って、現行の画像変換ライブラリを継続する案と新しい SDK に切り替える案を比較してください。初回からオフラインで使えることが必須です。選定前に必要な検証と、採用後に確認できる項目を分けてください。
+
+> operator-assisted-testing を使って、端末 A で外付けボタンを 3 回押し、端末 B に入力が 3 件届くか確認する試験を案内してください。操作の合図と、担当者ごとにいつ離席できるかを先に伝えてください。
 
 「今回のタスクを振り返って」では、知見と改善候補を報告します。スキルへの反映を希望する場合は、対象の知見を示して「この知見をスキルに反映して」と依頼してください。
 
@@ -71,6 +74,8 @@ This repository maintains and shares reusable skills for AI-driven engineering. 
 `confluence-safe-update` helps update existing Confluence Cloud pages. It ties human approval to a proposed diff and the page state, checks for concurrent edits, and verifies the published result and preserved content. For example, use it to propose a shutdown step for the fictional Paper Observatory project's Test Equipment Handover page, then apply the approved edit.
 
 `technology-selection` helps teams decide whether to keep or replace a library, SDK, cloud service, or development tool. It separates required checks from follow-up testing, compares service fees and total costs, and records the reasons for a decision and when to revisit it.
+
+`operator-assisted-testing` helps coordinate hands-on device tests. It clarifies who operates each device, when to pause or resume, and how to record each run. For example, ask it to guide three button presses on device A, check that device B receives all three inputs, and explain when each operator can step away.
 
 ## ライセンス
 
