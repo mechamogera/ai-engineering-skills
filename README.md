@@ -10,6 +10,7 @@ AI 駆動エンジニアリングで使うスキルを、再利用可能な形�
 | [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | Confluence Cloud の既存ページを、差分提示、人間の承認、競合確認、部分更新、反映後の照合を通じて更新する。下書きや既存のマクロ、添付、コメント、レイアウトを保護する手順を含む。 |
 | [technology-selection](.agents/skills/technology-selection/SKILL.md) | ライブラリやクラウドサービスなどの選定で、必須条件、検証結果、利用料と総費用を比較し、判断理由と再評価の条件を記録する。 |
 | [operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) | 人の操作が必要な実機試験で、端末ごとの役割、操作の合図、離席条件、中断・再開の手順を整理し、試行ごとに結果を記録する。 |
+| [oss-compliance-review](.agents/skills/oss-compliance-review/SKILL.md) | OSS の採用・更新・再配布時に、対象版の条件、内包コード、対応ソースと配布物を証拠に基づいて調べる。 |
 
 ## 使い方
 
@@ -26,6 +27,24 @@ AI 駆動エンジニアリングで使うスキルを、再利用可能な形�
 > operator-assisted-testing を使って、端末 A で外付けボタンを 3 回押し、端末 B に入力が 3 件届くか確認する試験を案内してください。操作の合図と、担当者ごとにいつ離席できるかを先に伝えてください。
 
 「今回のタスクを振り返って」では、知見と改善候補を報告します。スキルへの反映を希望する場合は、対象の知見を示して「この知見をスキルに反映して」と依頼してください。
+
+### OSS の導入・更新・配布前の確認
+
+開発者やリリース担当者が、依存に隠れた第三者コードや、配布物と提供ソースの食い違いを調べるためのスキルです。上記の方法で `.agents/skills/oss-compliance-review/` を参照資料ごと配置し、単体コピー時はリポジトリ直下の [LICENSE](LICENSE) もスキル内に同梱します。スキル名を指定せず、利用予定と対象を添えて依頼できます。
+
+> このライブラリを商用の画像編集ツールに組み込めますか？ 前の版からライセンス条件が変わったかも確認してください。
+
+> このプラグインを同梱する前に、配布物と対応ソースの入手方法を確認してください。
+
+Level 1 は対象版の原文と用途、Level 2 は依存・内包・リンク、Level 3 は配布物と提供経路を確認します。リスクに応じて深さを選び、再ビルドは必要な場合に限ります。
+
+架空の出力例
+
+| 対象 | 確認結果 | 次の作業 |
+| --- | --- | --- |
+| 画像変換部品 2.0 | Level 2。内包ヘッダーに別の表示を確認。配布対象かは未確認 | 出荷構成のコンパイル記録を調べ、通知の対象を確定する |
+
+AI は閲覧できた証拠と未確認事項を整理します。契約の解釈や最終的な配布判断は、根拠をもとに法務担当者や責任者が行ってください。
 
 ## スキルの公開・登録手順
 
@@ -76,6 +95,8 @@ This repository maintains and shares reusable skills for AI-driven engineering. 
 `technology-selection` helps teams decide whether to keep or replace a library, SDK, cloud service, or development tool. It separates required checks from follow-up testing, compares service fees and total costs, and records the reasons for a decision and when to revisit it.
 
 `operator-assisted-testing` helps coordinate hands-on device tests. It clarifies who operates each device, when to pause or resume, and how to record each run. For example, ask it to guide three button presses on device A, check that device B receives all three inputs, and explain when each operator can step away.
+
+`oss-compliance-review` helps developers and release teams check a dependency before adoption, upgrade or redistribution. Install the skill directory with its references, include the repository’s [LICENSE](LICENSE) when copying it separately, and ask “Can we ship this plugin?” It checks the exact terms (Level 1), embedded dependencies (Level 2) or delivered artifacts and source access (Level 3) as needed. It reports evidence and gaps for human review. Contract interpretation and release decisions remain with the responsible reviewers.
 
 ## ライセンス
 
