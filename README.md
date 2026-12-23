@@ -1,102 +1,139 @@
 # AI Engineering Skills
 
-AI 駆動エンジニアリングで使うスキルを、再利用可能な形で管理・公開するリポジトリです。各スキルは Agent Skills 形式で記述しています。
+開発で繰り返す作業の進め方と判断基準を、AI エージェントと共有するための [Agent Skills](https://agentskills.io/specification) 形式のスキル集です。技術選定で何を比較するか、実機試験で何を記録するかなど、毎回説明していた手順を次の仕事でも使える形にまとめています。
+
+[English overview](#english-overview)
+
+## 目次
+
+- [スキル一覧](#スキル一覧)
+- [クイックスタート](#クイックスタート)
+- [スキル別の利用例](#スキル別の利用例)
+- [振り返りとスキルの改善](#振り返りとスキルの改善)
+- [スキルの作成・公開・管理](#スキルの作成公開管理)
+- [English overview](#english-overview)
+- [ライセンス](#ライセンス)
 
 ## スキル一覧
 
-| スキル | 用途 |
-| --- | --- |
-| [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | 技術業務から記事候補を見つけ、根拠の確認、草案作成、レビュー対応、人間による公開判断、知見の再利用までを支援する。Qiita を主な掲載先とし、他の技術メディアやブログにも使える。 |
-| [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | Confluence Cloud の既存ページを、差分提示、人間の承認、競合確認、部分更新、反映後の照合を通じて更新する。下書きや既存のマクロ、添付、コメント、レイアウトを保護する手順を含む。 |
-| [technology-selection](.agents/skills/technology-selection/SKILL.md) | ライブラリやクラウドサービスなどの選定で、必須条件、検証結果、利用料と総費用を比較し、判断理由と再評価の条件を記録する。 |
-| [operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) | 人の操作が必要な実機試験で、端末ごとの役割、操作の合図、離席条件、中断・再開の手順を整理し、試行ごとに結果を記録する。 |
-| [oss-compliance-review](.agents/skills/oss-compliance-review/SKILL.md) | OSS の採用・更新・再配布時に、対象版の条件、内包コード、対応ソースと配布物を証拠に基づいて調べる。 |
+| スキル | こんなときに | 利用例 |
+| --- | --- | --- |
+| [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | 開発メモから、根拠を示せる記事の題材を探したい。 | [記事の企画](#技術記事の執筆) |
+| [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | 共同編集の内容を保ちながら既存ページの一部を更新したい。 | [手順の追記](#confluenceページの安全な更新) |
+| [technology-selection](.agents/skills/technology-selection/SKILL.md) | 今の技術を使い続けるか、別の候補に移行するか判断したい。 | [SDK の比較](#技術選定) |
+| [operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) | 複数の端末で、人が操作する順番と判定条件を揃えたい。 | [入力の確認](#人の操作を伴う実機試験) |
+| [oss-compliance-review](.agents/skills/oss-compliance-review/SKILL.md) | OSS の利用条件や配布物の表示漏れを確認したい。 | [配布前の確認](#ossライセンスレビュー) |
 
-## 使い方
+## クイックスタート
 
-利用するエージェントで、このリポジトリの `.agents/skills/` を読み込むか、対応するスキル配置先に対象スキルのディレクトリをコピーします。配置方法はエージェントによって異なります。スキルを直接読み込ませる場合は、`SKILL.md` と相対パスで参照する `references/` を一緒に渡してください。[Agent Skills 公式仕様](https://agentskills.io/specification)
+### スキルの配置
 
-依頼には、共有できる作業メモや一次情報、想定読者、掲載先、支援してほしい段階を添えると始めやすくなります。
+利用するエージェントのスキル配置先と読み込み方法を確認し、次のどちらかを選びます。
 
-> technical-article-writing を使って、この共有可能な作業メモから Qiita の記事候補を出してください。各候補について、確認済みの根拠と公開前に確認する事項も整理してください。
+- **まとめて使う** — リポジトリをクローンまたはダウンロードし、エージェントに [`.agents/skills/`](.agents/skills/) を読み込ませます。
+- **必要なものだけ使う** — 例えば技術選定なら、`.agents/skills/technology-selection/` をフォルダーごと配置先にコピーし、リポジトリ直下の [LICENSE](LICENSE) もコピー先の `technology-selection/` に入れます。
 
-> confluence-safe-update を使って、架空プロジェクト「紙の天文台」の既存ページ「試験設備の引き継ぎ」に停止手順を追記する差分案を示してください。既存の表・添付・コメントを維持し、承認を受けてから反映してください。
+`SKILL.md` には作業の手順、`references/` には必要に応じて読むチェックリストや記録例があります。直接ファイルを渡す場合も、参照資料とその他の同梱ファイルを含め、相対パスを保ってください。
 
-> technology-selection を使って、現行の画像変換ライブラリを継続する案と新しい SDK に切り替える案を比較してください。初回からオフラインで使えることが必須です。選定前に必要な検証と、採用後に確認できる項目を分けてください。
+### スキルの利用
 
-> operator-assisted-testing を使って、端末 A で外付けボタンを 3 回押し、端末 B に入力が 3 件届くか確認する試験を案内してください。操作の合図と、担当者ごとにいつ離席できるかを先に伝えてください。
+まずは、対象と制約、今回どこまで進めたいかを伝えます。例えば、次の依頼は追加の資料なしで試せます。
 
-「今回のタスクを振り返って」では、知見と改善候補を報告します。スキルへの反映を希望する場合は、対象の知見を示して「この知見をスキルに反映して」と依頼してください。
+> technology-selection を使って、画像変換を端末内で行う案とクラウドで行う案を比較してください。初回起動時からオフラインで使えることが必須です。まずは候補の絞り込みまでお願いします。
 
-### OSS の導入・更新・配布前の確認
+回答では、オフライン必須という条件から候補を絞った理由を確認します。実際にどのスキルを使ったかは、利用環境に実行履歴や選択表示があれば、そこで確認できます。
 
-開発者やリリース担当者が、依存に隠れた第三者コードや、配布物と提供ソースの食い違いを調べるためのスキルです。上記の方法で `.agents/skills/oss-compliance-review/` を参照資料ごと配置し、単体コピー時はリポジトリ直下の [LICENSE](LICENSE) もスキル内に同梱します。スキル名を指定せず、利用予定と対象を添えて依頼できます。
+依頼内容からスキルを選べる環境では、冒頭の「technology-selection を使って」を省いても構いません。自動検出の対応やスキル名の指定方法はエージェントによって異なります。意図したスキルが選ばれない場合は、一覧から該当する `SKILL.md` を開き、参照資料と一緒に渡してください。
 
-> このライブラリを商用の画像編集ツールに組み込めますか？ 前の版からライセンス条件が変わったかも確認してください。
+## スキル別の利用例
 
-> このプラグインを同梱する前に、配布物と対応ソースの入手方法を確認してください。
+### 技術記事の執筆
 
-Level 1 は対象版の原文と用途、Level 2 は依存・内包・リンク、Level 3 は配布物と提供経路を確認します。リスクに応じて深さを選び、再ビルドは必要な場合に限ります。
+[technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) では、作業メモや検証結果から記事の題材を選び、草案作成やレビュー対応を進めます。掲載先の指定がなければ Qiita を想定します。技術ブログなど別の媒体も指定できます。
 
-架空の出力例
+> 添付の検証メモから、初めて CI を導入する人向けに Qiita の記事候補を2つ提案してください。実測値で説明できる点と、公開前に追加確認が必要な点を分けてください。
+
+共有できる資料だけを渡し、最終稿と公開可否は人が判断します。
+
+[レビューチェックリスト](.agents/skills/technical-article-writing/references/review-checklist.md) · [記事作成記録](.agents/skills/technical-article-writing/references/article-record-template.md)
+
+### Confluenceページの安全な更新
+
+[confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) では、Confluence Cloud の公開済みページに手順を追記するとき、下書きや他の人の編集と競合しないかを確認します。承認された箇所だけを更新し、反映結果を照合します。
+
+> Confluence の「試験設備の引き継ぎ」に、添付の停止手順を追記する差分案を見せてください。既存の表、マクロ、添付、コメントは維持してください。私が承認するまでは下書き保存も公開もしないでください。
+
+ページの参照や更新には対応する接続と権限が必要です。ライブドキュメントは対象外です。
+
+[更新と照合のガイド](.agents/skills/confluence-safe-update/references/update-and-verification.md)
+
+### 技術選定
+
+[technology-selection](.agents/skills/technology-selection/SKILL.md) では、ライブラリやサービスの採用・移行を検討するときに、必須条件、検証結果、利用料と総費用を比較し、判断理由と見直し条件を残します。
+
+> 画像変換ライブラリを使い続ける案と新しい SDK に移行する案を比較してください。年間利用料に加えて移行と保守の工数も考慮し、選定前に必要な検証と採用後に回せる確認を分けてください。
+
+[選定メモ](.agents/skills/technology-selection/references/decision-record.md)
+
+### 人の操作を伴う実機試験
+
+[operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) では、機器の操作や目視確認が必要な試験で、担当者ごとの合図や待機時間を整理します。試行ごとに結果を記録し、中断時には再開条件を残します。
+
+> 端末 A の外付けボタンを3回押し、端末 B に入力が3件届くか試験します。最初に各担当者がいつ離席できるかを伝え、両者の準備ができたら操作を一つずつ案内してください。
+
+[進行と再開のメモ](.agents/skills/operator-assisted-testing/references/run-sheet.md)
+
+### OSSライセンスレビュー
+
+[oss-compliance-review](.agents/skills/oss-compliance-review/SKILL.md) では、OSS の採用・更新・再配布にあたり、対象版の条件と実際の利用方法を照合します。
+
+> 商用の画像編集ツールで使っているライブラリを更新したいです。現行版と更新候補のライセンス条件を比較し、必要な表示の変更点を教えてください。
+
+> このプラグインを同梱する前に、配布物の著作権表示と、利用者が対応ソースを入手できるかを確認してください。
+
+調査の深さは、判断に必要な証拠に合わせて選びます。再ビルドは必要な場合に限ります。
+
+- **Level 1** — 対象版のライセンス原文と利用目的を確認します。
+- **Level 2** — 直接・間接依存、内包コード、リンク方式や例外条項を調べます。
+- **Level 3** — 実際の配布物と、利用者が必要な資料を入手する経路を検証します。
+
+[報告様式](.agents/skills/oss-compliance-review/references/review-report-template.md) に沿った架空の出力例です。
 
 | 対象 | 確認結果 | 次の作業 |
 | --- | --- | --- |
-| 画像変換部品 2.0 | Level 2。内包ヘッダーに別の表示を確認。配布対象かは未確認 | 出荷構成のコンパイル記録を調べ、通知の対象を確定する |
+| 画像変換部品 2.0 | Level 2。内包ヘッダーに別の著作権表示あり。配布対象かは未確認 | 出荷構成のコンパイル記録を調べ、通知の対象を確定する |
 
-AI は閲覧できた証拠と未確認事項を整理します。契約の解釈や最終的な配布判断は、根拠をもとに法務担当者や責任者が行ってください。
+AI は確認できた事実と未確認事項を分けて報告します。契約の解釈や最終的な配布判断は、法務担当者や責任者が行います。
 
-## スキルの公開・登録手順
+## 振り返りとスキルの改善
 
-### 目的
+1. 実際の業務でスキルを使います。
+2. 作業後に「今回のタスクを振り返って」と依頼します。
+3. 得られた知見から、別の案件にも使えるものを選び、根拠と適用条件を確認します。
+4. 反映したい内容を指定して「この知見をスキルに反映して」と別に依頼します。
+5. 次のタスクで更新した手順を使い、改善点を確かめます。
 
-GitHubで管理するスキルをCodexのユーザースコープに登録し、複数のプロジェクトで再利用できるようにする。
+このリポジトリの [作業方針](AGENTS.md) では、振り返りだけを依頼されたときは知見と改善候補を報告し、既存ファイルは変更しません。
 
-### 手順と判断基準
+## スキルの作成・公開・管理
 
-1. **公開対象のファイルを確認する。**
-   - 機密情報や個人情報が含まれていないことを確認する。
-   - `SKILL.md` から参照する関連ファイルも含める。
-2. **GitHubへ公開する。**
-   - コミットと Push は、行う操作をユーザーが明示的に依頼した場合に実施する。
-   - `git status --short --branch` で対象ブランチと変更範囲を確認し、公開対象だけをステージする。`git diff --cached --check` と `git diff --cached` でステージした変更を確認する。
-   - 公開したコミットを特定できるようにする。GitHub の対象ブランチで確認したコミット ID を控える。
-3. **登録済みのスキルを確認する。**
-   - Codexのユーザースコープに同名のスキルが存在するか確認する。
-   - 存在する場合は、今回公開したコミットの対象スキルと差分を比較する。
-   - 意図しない変更が失われないよう、差分を確認してから更新を判断する。
-4. **Codexのユーザースコープに配置する。**
-   - 今回公開したコミットの対象スキルを登録する。
-   - `SKILL.md` だけでなく、参照ファイルを含むディレクトリ単位で配置する。このリポジトリの `LICENSE` を添え、登録したファイルがコピー元と一致することを確認する。
-   - 配置先は `$HOME/.agents/skills/`。Windows では `%USERPROFILE%\.agents\skills\` に置く。[Codex のユーザー共通スキル配置先](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
-5. **別のプロジェクトで検出を確認する。**
-   - ユーザースコープのスキルとして検出できることを確認する。
-   - 別の Git リポジトリで新しい Codex チャットを開き、`$technical-article-writing` のように対象スキルを選べることを確認する。Codex App Server の `skills/list` で確認する場合は、別リポジトリの作業ディレクトリを渡し、`scope: user`、`enabled: true`、ユーザー共通フォルダ内の `SKILL.md` のパスを確認する。[Codex App Server のスキル確認手順](https://learn.chatgpt.com/docs/app-server#skills)
-
-### 登録の完了条件
-
-- GitHubに公開対象のファイルが反映されている。
-- 登録したスキルのコミットを特定できる。
-- 参照ファイルを含めてスキルが登録されている。
-- 別のプロジェクトからユーザースコープのスキルとして検出できる。
-
-スキルの検出確認と、実際のタスクで期待どおりに動作することの確認は区別する。後者は実際の利用を通じて確認する。
-
-### 今後の改善
-
-スキルの追加・更新が増え、公開、登録、差分確認、動作確認を繰り返すようになった場合は、一連の手順のスキル化を検討する。
+スキルを追加する場合は、[作成・更新の方針](AGENTS.md) に沿って手順と参照資料をまとめ、一覧と利用例を更新します。GitHub への公開、登録済みの版との比較、Codex へのユーザー共通登録と検出確認は [公開・登録手順](docs/publishing-and-registration.md) を参照してください。
 
 ## English overview
 
-This repository maintains and shares reusable skills for AI-driven engineering. Its first skill, `technical-article-writing`, helps turn engineering work into evidence-backed technical articles. It covers topic discovery, verification and disclosure checks, drafting, review triage, human publication decisions, and reusable lessons. Qiita is the primary publishing destination, and the workflow also works for other technical publications.
+AI Engineering Skills is a collection of reusable workflows for AI agents. Each skill pairs instructions with supporting material so you can bring lessons from one engineering task to the next. The detailed guides are in Japanese.
 
-`confluence-safe-update` helps update existing Confluence Cloud pages. It ties human approval to a proposed diff and the page state, checks for concurrent edits, and verifies the published result and preserved content. For example, use it to propose a shutdown step for the fictional Paper Observatory project's Test Equipment Handover page, then apply the approved edit.
+| Skill | Use it to |
+| --- | --- |
+| [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | Turn engineering notes into an evidence-based article for human review. |
+| [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | Propose targeted edits to Confluence Cloud pages, obtain approval and verify the result. |
+| [technology-selection](.agents/skills/technology-selection/SKILL.md) | Compare alternatives, costs and trade-offs against your requirements. |
+| [operator-assisted-testing](.agents/skills/operator-assisted-testing/SKILL.md) | Coordinate hands-on device tests and record results across runs. |
+| [oss-compliance-review](.agents/skills/oss-compliance-review/SKILL.md) | Check license terms, dependencies, shipped files and source access for human review. |
 
-`technology-selection` helps teams decide whether to keep or replace a library, SDK, cloud service, or development tool. It separates required checks from follow-up testing, compares service fees and total costs, and records the reasons for a decision and when to revisit it.
+Load [`.agents/skills/`](.agents/skills/) in a compatible agent, or copy one complete skill directory, including its references, and place a copy of the [MIT license](LICENSE) inside it. Follow your agent’s setup instructions. Automatic selection varies by agent, so you can name the skill explicitly, for example “Use technology-selection to compare local and cloud image processing for an offline app.”
 
-`operator-assisted-testing` helps coordinate hands-on device tests. It clarifies who operates each device, when to pause or resume, and how to record each run. For example, ask it to guide three button presses on device A, check that device B receives all three inputs, and explain when each operator can step away.
-
-`oss-compliance-review` helps developers and release teams check a dependency before adoption, upgrade or redistribution. Install the skill directory with its references, include the repository’s [LICENSE](LICENSE) when copying it separately, and ask “Can we ship this plugin?” It checks the exact terms (Level 1), embedded dependencies (Level 2) or delivered artifacts and source access (Level 3) as needed. It reports evidence and gaps for human review. Contract interpretation and release decisions remain with the responsible reviewers.
+See the [examples](#スキル別の利用例) and [publishing and registration guide](docs/publishing-and-registration.md).
 
 ## ライセンス
 
