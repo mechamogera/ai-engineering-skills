@@ -18,6 +18,7 @@
 
 | スキル | こんなときに | 利用例 |
 | --- | --- | --- |
+| [engineering-document-writing](.agents/skills/engineering-document-writing/SKILL.md) | PR や設計書で、判断してほしい点と根拠を伝えたい。 | [PR 説明文の作成](#開発者向けドキュメントの作成) |
 | [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | 開発メモから、根拠を示せる記事の題材を探したい。 | [記事の企画](#技術記事の執筆) |
 | [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | 共同編集の内容を保ちながら既存ページの一部を更新したい。 | [手順の追記](#confluenceページの安全な更新) |
 | [technology-selection](.agents/skills/technology-selection/SKILL.md) | 今の技術を使い続けるか、別の候補に移行するか判断したい。 | [SDK の比較](#技術選定) |
@@ -46,6 +47,14 @@
 依頼内容からスキルを選べる環境では、冒頭の「technology-selection を使って」を省いても構いません。自動検出の対応やスキル名の指定方法はエージェントによって異なります。意図したスキルが選ばれない場合は、一覧から該当する `SKILL.md` を開き、参照資料と一緒に渡してください。
 
 ## スキル別の利用例
+
+### 開発者向けドキュメントの作成
+
+[engineering-document-writing](.agents/skills/engineering-document-writing/SKILL.md) では、PR 説明文、設計書、技術選定資料、調査・検証報告書を、読み手が判断しやすい順に整理します。
+
+> 検索 API の既定タイムアウトを30秒から5秒に変更しました。明示指定は引き続き優先します。単体テストは成功し、負荷試験は未実施です。5秒が妥当かレビューを依頼する PR 説明文を作ってください。
+
+[文書別ガイド](.agents/skills/engineering-document-writing/references/document-types.md)
 
 ### 技術記事の執筆
 
@@ -125,6 +134,7 @@ AI Engineering Skills is a collection of reusable workflows for AI agents. Each 
 
 | Skill | Use it to |
 | --- | --- |
+| [engineering-document-writing](.agents/skills/engineering-document-writing/SKILL.md) | Draft or revise PR descriptions, design docs, technology decisions, and investigation or test reports. |
 | [technical-article-writing](.agents/skills/technical-article-writing/SKILL.md) | Turn engineering notes into an evidence-based article for human review. |
 | [confluence-safe-update](.agents/skills/confluence-safe-update/SKILL.md) | Propose targeted edits to Confluence Cloud pages, obtain approval and verify the result. |
 | [technology-selection](.agents/skills/technology-selection/SKILL.md) | Compare alternatives, costs and trade-offs against your requirements. |
