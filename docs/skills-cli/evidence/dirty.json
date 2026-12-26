@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fixture",
+    "path": "dirty/.agents/skills/fixture",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "fixture",
+    "sourceUrl": null,
+    "sourceType": "local",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "private",
+    "path": "dirty/.agents/skills/private",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": null,
+    "sourceUrl": null,
+    "sourceType": null,
+    "renamedFrom": null,
+    "status": "untracked"
+  },
+  {
+    "name": "technical-article-writing",
+    "path": "dirty/.agents/skills/technical-article-writing",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "modified"
+  }
+]

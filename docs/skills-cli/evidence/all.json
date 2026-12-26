@@ -1,0 +1,74 @@
+[
+  {
+    "name": "confluence-safe-update",
+    "path": "all/.agents/skills/confluence-safe-update",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "engineering-document-writing",
+    "path": "all/.agents/skills/engineering-document-writing",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "operator-assisted-testing",
+    "path": "all/.agents/skills/operator-assisted-testing",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "oss-compliance-review",
+    "path": "all/.agents/skills/oss-compliance-review",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "technical-article-writing",
+    "path": "all/.agents/skills/technical-article-writing",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  },
+  {
+    "name": "technology-selection",
+    "path": "all/.agents/skills/technology-selection",
+    "scope": "project",
+    "agents": [],
+    "agentIds": [],
+    "source": "mechamogera/ai-engineering-skills",
+    "sourceUrl": null,
+    "sourceType": "github",
+    "renamedFrom": null,
+    "status": "tracked"
+  }
+]

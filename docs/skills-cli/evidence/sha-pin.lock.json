@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "technical-article-writing": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "9b596f8fe2de96fe3a8e1c79685f85694102ff9a6cb34270d62be2baba89b4b8",
+      "ref": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "skillPath": ".agents/skills/technical-article-writing/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

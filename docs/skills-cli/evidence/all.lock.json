@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "confluence-safe-update": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "f74d15ae8a0f2859c5504c042c5f584a7e8ca8395bae3ce92ccbce84d5bf83a0",
+      "skillPath": ".agents/skills/confluence-safe-update/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    },
+    "engineering-document-writing": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "f393e093d4f7dfdbbaeffb4e17ccfd42a1cf9496601e35cdc9ca0245b304a073",
+      "skillPath": ".agents/skills/engineering-document-writing/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    },
+    "operator-assisted-testing": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "30cec2ac22e2464084f8929bcefa37e947b312c47b3b7162a0407d6fe11f19dc",
+      "skillPath": ".agents/skills/operator-assisted-testing/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    },
+    "oss-compliance-review": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "edaf075a57bad8f348155a583faab508a6db63996fe7f7bf2838e394559f0085",
+      "skillPath": ".agents/skills/oss-compliance-review/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    },
+    "technical-article-writing": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "9b596f8fe2de96fe3a8e1c79685f85694102ff9a6cb34270d62be2baba89b4b8",
+      "skillPath": ".agents/skills/technical-article-writing/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    },
+    "technology-selection": {
+      "commit": "82d325bbb9e91c912ab465a844ff198374ce31f0",
+      "computedHash": "bcc0617a6f7f3386aac7da7d7e0da6f5a2f8c8079858139ddd21f3d4639478eb",
+      "skillPath": ".agents/skills/technology-selection/SKILL.md",
+      "source": "mechamogera/ai-engineering-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

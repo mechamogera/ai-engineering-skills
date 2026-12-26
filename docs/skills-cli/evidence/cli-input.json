@@ -1,0 +1,104 @@
+{
+  "first-both-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "first-relative-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "first-agents-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 1,
+    "pathOccurrences": 3
+  },
+  "first-personal-explicit": {
+    "fixed": 0,
+    "latest": 1,
+    "agentsRule": 0,
+    "pathOccurrences": 1
+  },
+  "first-link-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "first-resolved-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "first-agents-implicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 1,
+    "pathOccurrences": 3
+  },
+  "first-relative2-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-name-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-renamed-explicit": {
+    "fixed": 1,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 1
+  },
+  "previous-except-explicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-both-codexhome": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-both-disable": {
+    "fixed": 1,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-relative-implicit": {
+    "fixed": 0,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "previous-both-home": {
+    "fixed": 1,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "capture-both-home": {
+    "fixed": 1,
+    "latest": 0,
+    "agentsRule": 0,
+    "pathOccurrences": 2
+  },
+  "capture-personal-home": {
+    "fixed": 0,
+    "latest": 1,
+    "agentsRule": 0,
+    "pathOccurrences": 1
+  }
+}
